@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight, CalendarDays, LayoutTemplate, MessageCircle, Package } from "lucide-react";
-import { personalInfo, projects } from "@/data/portfolio";
+import { personalInfo } from "@/data/portfolio";
 import { siteConfig, whatsappUrl } from "@/data/site";
 
 const services = [
@@ -17,24 +17,6 @@ const services = [
     title: "Sistemas a medida",
     description: "Llevá el stock, las ventas y los cobros de tu negocio en un solo lugar.",
     Icon: Package,
-  },
-];
-
-const featuredWork = [
-  {
-    id: "proj-3",
-    title: "RW Kiosco",
-    description: "Un catálogo digital para que sus clientes vean los productos, armen un carrito y hagan pedidos.",
-  },
-  {
-    id: "proj-2",
-    title: "Gisela Pontoni",
-    description: "Un sitio para presentar sus servicios y facilitar la solicitud de turnos.",
-  },
-  {
-    id: "proj-1",
-    title: "Sistema de inventario",
-    description: "Un panel de uso interno para registrar productos, controlar el stock y llevar las ventas y los cobros.",
   },
 ];
 
@@ -80,24 +62,15 @@ export default function Home() {
 
       <section id="proyectos" className="scroll-mt-6 border-t border-slate-700/70 py-10 sm:py-14" aria-labelledby="proyectos-titulo">
         <h2 id="proyectos-titulo" className="mb-5 text-2xl font-bold text-white sm:text-3xl">Trabajos que hice</h2>
-        <div className="grid gap-3 sm:grid-cols-3">
-          {featuredWork.map(({ id, title, description }) => {
-            const project = projects.find((item) => item.id === id);
-            const publicUrl = project?.isPrivate ? undefined : project?.demoUrl;
-
-            return (
-              <article key={id} className="flex flex-col rounded-2xl border border-slate-700 p-5">
-                <h3 className="text-lg font-bold text-white">{title}</h3>
-                <p className="mb-2 mt-2 flex-1 leading-relaxed text-slate-300">{description}</p>
-                {publicUrl && (
-                  <a href={publicUrl} className="inline-flex min-h-11 items-center gap-2 self-start font-semibold text-teal-300 hover:underline" aria-label={`Ver sitio de ${title}`}>
-                    Ver sitio <ArrowUpRight aria-hidden="true" className="size-4" />
-                  </a>
-                )}
-              </article>
-            );
-          })}
-        </div>
+        <article className="rounded-2xl border border-slate-700 bg-slate-900 p-5 sm:p-8">
+          <h3 className="text-xl font-bold text-white sm:text-2xl">TAO Frutos Secos</h3>
+          <p className="mt-3 max-w-2xl leading-relaxed text-slate-300">
+            La tienda online que desarrollé para mi propio negocio, con catálogo, carrito y pedidos desde el celular.
+          </p>
+          <a href="https://taofrutossecos.com.ar/" className={`${secondaryLink} mt-5`}>
+            Ver tienda <ArrowUpRight aria-hidden="true" className="size-4" />
+          </a>
+        </article>
       </section>
 
       <section id="contacto" className="mb-12 scroll-mt-6 rounded-2xl border border-teal-300/30 bg-slate-900 p-5 sm:p-8" aria-labelledby="contacto-titulo">
