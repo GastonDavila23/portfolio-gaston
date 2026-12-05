@@ -1,67 +1,33 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
-});
+const title = "Gastón Dávila | Páginas web y sistemas para negocios";
+const description = "Páginas web, catálogos, turnos y sistemas a medida para negocios. Contactá a Gastón Dávila por WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-gaston.vercel.app/"),
-  title: "Gastón Dávila | Full Stack Developer",
-  description:
-    "Portafolio profesional de Gastón Dávila. Desarrollador Full Stack especializado en Next.js, TypeScript y Tailwind CSS.",
-  openGraph: {
-    title: "Gastón Dávila | Full Stack Developer",
-    description:
-      "Desarrollador Full Stack especializado en Next.js, TypeScript y soluciones web escalables.",
-    url: "https://portfolio-gaston.vercel.app/",
-    siteName: "Gastón Dávila Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Gastón Dávila - Full Stack Developer",
-      },
-    ],
-    locale: "es_AR",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Gastón Dávila | Full Stack Developer",
-    description:
-      "Desarrollador Full Stack especializado en Next.js, TypeScript y Tailwind CSS.",
-    images: ["/og-image.png"],
-  },
+  title,
+  description,
+  openGraph: { title, description, locale: "es_AR", type: "website" },
+  twitter: { card: "summary", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${jakarta.variable} scroll-smooth dark`}>
-      <body className="min-h-screen bg-white text-neutral-900 transition-colors duration-300 font-sans antialiased selection:bg-brand-cyan/30 selection:text-brand-cyan dark:bg-neutral-950 dark:text-neutral-100">
-        {/* Luz ambiental difusa que se adapta a ambos modos */}
-        <div className="fixed top-0 left-1/2 -z-10 h-[450px] w-[800px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-brand-blue/10 to-brand-cyan/10 blur-[120px] pointer-events-none dark:from-brand-blue/15 dark:to-brand-cyan/10" />
-
+    <html lang="es-AR">
+      <body className="min-h-screen bg-slate-950 font-sans text-slate-100 antialiased [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-teal-300">
+        <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded focus:bg-slate-900 focus:px-4 focus:py-3">
+          Saltar al contenido
+        </a>
         <Navbar />
-
-        <main className="mx-auto max-w-6xl px-6 pt-24 md:px-12">
+        <main id="contenido" className="mx-auto max-w-6xl px-4 sm:px-8">
           {children}
         </main>
-
         <Footer />
-
         <Analytics />
         <SpeedInsights />
       </body>

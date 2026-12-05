@@ -19,3 +19,7 @@ export const siteConfig: SiteConfig = {
     label: "Curriculum",
   },
 };
+const whatsappNumber = "5492616948318";
+const whatsappMessage = "Hola, Gastón. Vi tu web y quería consultarte por un proyecto para mi negocio.";
+
+export const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
