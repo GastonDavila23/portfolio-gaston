@@ -1,4 +1,5 @@
 import { Experience, PersonalInfo, Project } from "@/types";
+import { portfolioUrl } from "@/data/site";
 
 export const personalInfo: PersonalInfo = {
   name: "Gastón Dávila",
@@ -79,7 +80,7 @@ export const projects: Project[] = [
       "Vercel",
     ],
     githubUrl: "https://github.com/GastonDavila23/portfolio-gaston",
-    demoUrl: "https://portfolio-gaston.vercel.app/",
+    demoUrl: portfolioUrl,
     featured: false,
     isPrivate: false,
   },

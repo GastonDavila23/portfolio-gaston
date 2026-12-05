@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { portfolioUrl } from "@/data/site";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/react";
@@ -9,10 +10,11 @@ const title = "Gastón Dávila | Páginas web y sistemas para negocios";
 const description = "Páginas web, catálogos, turnos y sistemas a medida para negocios. Contactá a Gastón Dávila por WhatsApp.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-gaston.vercel.app/"),
+  metadataBase: new URL(portfolioUrl),
+  alternates: { canonical: portfolioUrl },
   title,
   description,
-  openGraph: { title, description, locale: "es_AR", type: "website" },
+  openGraph: { title, description, url: portfolioUrl, locale: "es_AR", type: "website" },
   twitter: { card: "summary", title, description },
 };
 

@@ -19,7 +19,12 @@ export const siteConfig: SiteConfig = {
     label: "Curriculum",
   },
 };
-const whatsappNumber = "5492616948318";
-const whatsappMessage = "Hola, Gastón. Vi tu web y quería consultarte por un proyecto para mi negocio.";
 
-export const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+export const portfolioUrl = "https://www.gastondavila.com.ar/";
+export const whatsappContactUrl = "https://wa.me/5492616948318";
+
+export function getWhatsAppMessage(name: string) {
+  const visitorName = name.trim();
+  const introduction = visitorName ? ` Soy ${visitorName}.` : "";
+  return `Hola, Gastón.${introduction} Vi tu web y quería consultarte por un proyecto para mi negocio.`;
+}

@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUpRight, CalendarDays, LayoutTemplate, MessageCircle, Package } from "lucide-react";
-import { personalInfo } from "@/data/portfolio";
-import { siteConfig, whatsappUrl } from "@/data/site";
+import { WhatsAppForm } from "@/components/WhatsAppForm";
+import { siteConfig } from "@/data/site";
 
 const services = [
   {
@@ -34,16 +34,11 @@ export default function Home() {
           <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-xl">
             Mostrá tus productos, organizá tus turnos o llevá el control de tus ventas desde el celular.
           </p>
-          <div className="mt-7 flex flex-col gap-3 min-[440px]:flex-row">
-            <a href={whatsappUrl} className={primaryLink}>
-              <MessageCircle aria-hidden="true" className="size-5 shrink-0" />
-              Escribime por WhatsApp
-            </a>
-            <a href="#proyectos" className={secondaryLink}>
-              Ver trabajos
-              <ArrowDown aria-hidden="true" className="size-4 shrink-0" />
-            </a>
-          </div>
+          <WhatsAppForm buttonClassName={primaryLink} />
+          <a href="#proyectos" className={`${secondaryLink} mt-3 w-full sm:w-auto`}>
+            Ver trabajos
+            <ArrowDown aria-hidden="true" className="size-4 shrink-0" />
+          </a>
         </div>
       </section>
 
@@ -78,15 +73,10 @@ export default function Home() {
         <p className="mt-3 max-w-xl leading-relaxed text-slate-300">
           Soy {siteConfig.name}, técnico universitario en programación de Mendoza. Escribime y contame cómo trabajás hoy y qué te gustaría resolver.
         </p>
-        <div className="mt-5 flex flex-col items-stretch gap-2 min-[440px]:flex-row min-[440px]:items-center min-[440px]:gap-5">
-          <a href={whatsappUrl} className={primaryLink}>
-            <MessageCircle aria-hidden="true" className="size-5 shrink-0" />
-            Escribime por WhatsApp
-          </a>
-          <a href={`mailto:${personalInfo.email}`} className="inline-flex min-h-11 items-center justify-center font-semibold text-slate-200 hover:underline">
-            Enviar correo
-          </a>
-        </div>
+        <a href="#whatsapp" className={`${primaryLink} mt-5 w-full sm:w-auto`}>
+          <MessageCircle aria-hidden="true" className="size-5 shrink-0" />
+          Escribime por WhatsApp
+        </a>
       </section>
     </>
   );
