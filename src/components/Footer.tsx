@@ -1,35 +1,14 @@
-"use client";
-
-import Link from "next/link";
 import { siteConfig } from "@/data/site";
 
-export const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
+export function Footer() {
   return (
-    <footer className="border-t border-neutral-200/80 bg-white/50 py-8 text-center text-xs text-neutral-500 transition-colors dark:border-neutral-800/80 dark:bg-neutral-950/50 dark:text-neutral-400">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 sm:flex-row md:px-12">
-        <p>
-          © {currentYear} Gastón Dávila. Todos los derechos reservados.
-        </p>
-
-        <div className="flex items-center gap-6">
-          <Link
-            href="#inicio"
-            className="transition-colors hover:text-brand-blue dark:hover:text-brand-cyan"
-          >
-            Volver al Inicio
-          </Link>
-          <a
-            href={siteConfig.cv.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-brand-blue dark:hover:text-brand-cyan"
-          >
-            {siteConfig.cv.label || "Curriculum"}
-          </a>
-        </div>
+    <footer className="border-t border-slate-700/70 text-sm text-slate-300">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-5 px-4 py-3 sm:px-8">
+        <p>{siteConfig.name} · Mendoza, Argentina</p>
+        <a href={siteConfig.cv.url} className="inline-flex min-h-11 items-center hover:text-teal-300 hover:underline">
+          Ver currículum
+        </a>
       </div>
     </footer>
   );
-};
+}
