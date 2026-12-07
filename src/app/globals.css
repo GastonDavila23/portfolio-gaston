@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+@media (max-width: 639px) {
+  html { scroll-snap-type: y mandatory; }
+  html:has(#visitor-name:focus), html.gallery-open { scroll-snap-type: none; }
+  .mobile-screen {
+    min-height: 100svh;
+    scroll-snap-align: start;
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+  body:has(#visitor-name:focus) .mobile-nav, html.gallery-open .mobile-nav { display: none; }
+}
+
 /* 1. Habilitar modo oscuro manual mediante clase .dark en Tailwind v4 */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -20,8 +31,8 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
   }
 
   body {

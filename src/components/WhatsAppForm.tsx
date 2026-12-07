@@ -38,7 +38,7 @@ export function WhatsAppForm({ buttonClassName }: { buttonClassName: string }) {
       id="whatsapp"
       action={whatsappContactUrl}
       method="get"
-      className="mt-7 max-w-sm scroll-mt-6"
+      className="mt-6 max-w-sm scroll-mt-6"
       onSubmit={() => {
         const name = nameInput.current?.value.trim() ?? "";
         rememberName(name);
@@ -47,7 +47,7 @@ export function WhatsAppForm({ buttonClassName }: { buttonClassName: string }) {
         }
       }}
     >
-      <label htmlFor="visitor-name" className="block text-sm font-medium text-slate-200">
+      <label htmlFor="visitor-name" className="block text-sm font-medium text-slate-300">
         Tu nombre (opcional)
       </label>
       <input
@@ -58,7 +58,7 @@ export function WhatsAppForm({ buttonClassName }: { buttonClassName: string }) {
         maxLength={80}
         aria-describedby="visitor-name-help"
         onBlur={(event) => rememberName(event.currentTarget.value.trim())}
-        className="mt-2 min-h-12 w-full rounded-xl border border-slate-600 bg-slate-900 px-4 py-3 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
+        className="mt-2 min-h-12 w-full rounded-xl border border-slate-400 bg-[#19212B] px-4 py-3 text-[#F1F4F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
       />
       <p id="visitor-name-help" className="mt-2 text-sm text-slate-300">
         Se recuerda en este navegador. Podés editarlo o borrarlo.
